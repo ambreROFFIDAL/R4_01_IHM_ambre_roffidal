@@ -5,7 +5,7 @@
 
     <table>
         <thead>
-        <tr style="background-color: #f2f2f2;">
+        <tr>
             <th>ID</th>
             <th>Date Commande</th>
             <th>Adresse de Livraison</th>
@@ -22,7 +22,7 @@
                 <td><?= htmlspecialchars($commande['adresseLivraison']) ?></td>
                 <td><?= htmlspecialchars($commande['dateLivraison']) ?></td>
                 <td>
-                    <ul style="margin: 0; padding-left: 20px;">
+                    <ul >
                         <?php foreach ($commande['lignes'] as $ligne): ?>
                             <li>
                                 <?= htmlspecialchars($ligne['menuNom']) ?>
@@ -31,7 +31,7 @@
                         <?php endforeach; ?>
                     </ul>
                 </td>
-                <td style="font-weight: bold;"><?= number_format($commande['prixTotal'], 2) ?> €</td>
+                <td><?= number_format($commande['prixTotal'], 2) ?> €</td>
             </tr>
         <?php endforeach; ?>
         </tbody>

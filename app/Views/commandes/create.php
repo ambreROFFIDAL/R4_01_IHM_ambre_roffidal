@@ -1,25 +1,39 @@
-<?php include __DIR__ . '/../layouts/header.php'; ?>
 
     <h2>Passer une commande</h2>
-    <form action="/commandes/create" method="post">
-        <label>ID Abonné (Simulation) :</label><br>
-        <input type="number" name="id_user" required><br><br>
 
-        <label>Choisir un menu :</label><br>
-        <select name="menus[0][id_menu]">
-            <?php foreach ($menus as $menu): ?>
-                <option value="<?= $menu['id'] ?>">Menu de <?= htmlspecialchars($menu['nom_createur']) ?></option>
-            <?php endforeach; ?>
-        </select>
-        <input type="number" name="menus[0][quantite]" value="1" min="1"> (Quantité) [cite: 19]<br><br>
+    <form action="/index.php?url=commandes/store" method="post">
+        <label>Adresse de livraison :</label><br>
+        <input type="text" name="adresseLivraison" required><br><br>
 
         <label>Date de livraison souhaitée :</label><br>
-        <input type="date" name="date_livraison" required><br><br>
+        <input type="date" name="dateLivraison" required><br><br>
 
-        <label>Adresse de livraison :</label><br>
-        <textarea name="adresse" required></textarea><br><br>
+        <h3>Choisissez vos menus :</h3>
+        <table border="1">
+            <thead>
+            <tr>
+                <th>Menu</th>
+                <th>Prix Unitaire</th>
+                <th>Quantité</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($menus as $menu): ?>
+                <tr>
+                    <td><?= htmlspecialchars($menu['nom']) ?></td>
+                    <td><?= $menu['prixTotal'] ?> €</td>
+                    <td>
+                        <input type="number" name="quantites[<?= $menu['id'] ?>]" value="0" min="0" >
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
 
-        <button type="submit">Valider et payer à la livraison</button> [cite: 13]
+        <br>
+        <button type="submit">
+            Valider la commande
+        </button>
     </form>
 
 <?php include __DIR__ . '/../layouts/footer.php'; ?>

@@ -1,17 +1,14 @@
 <?php
 class CommandeService {
-    private $url;
-
-    public function __construct() {
-        $this->url = API_COMMANDES;
-    }
+    private $url = "http://localhost:3005";
 
     public function getCommandes() {
-        $res = file_get_contents($this->url . "/commandes");
-        return json_decode($res, true);
+        $json = file_get_contents($this->url . "/commandes");
+        $data = json_decode($json, true);
+        return $data;
     }
 
-    public function postCommande($data) {
+    public function saveCommande($data) {
         $ch = curl_init($this->url . "/commandes");
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_POST, true);

@@ -1,7 +1,6 @@
-<?php include __DIR__ . '/../layouts/header.php'; ?>
 
     <h2>Liste des Menus</h2>
-    <a href="/menus/create"> + Créer un nouveau menu</a>
+    <a href="/index.php?url=menus/create">+ Créer un nouveau menu</a>
     <ul>
         <?php foreach ($menus as $menu): ?>
             <li>
@@ -21,4 +20,3 @@
         <?php endforeach; ?>
     </ul>
 
-<?php include __DIR__ . '/../layouts/footer.php'; ?>

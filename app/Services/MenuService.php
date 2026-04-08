@@ -12,14 +12,14 @@ class MenuService {
     }
 
     public function saveMenu($data) {
-        $options = [
-            'http' => [
-                'method'  => 'POST',
-                'header'  => 'Content-Type: application/json',
-                'content' => json_encode($data)
-            ]
-        ];
-        $context  = stream_context_create($options);
-        return file_get_contents($this->url . "/menus", false, $context);
+        $ch = curl_init($this->url . "/menus");
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+
+        $result = curl_exec($ch);
+        curl_close($ch);
+        return $result;
     }
 }

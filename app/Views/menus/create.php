@@ -1,14 +1,16 @@
-<?php include __DIR__ . '/../layouts/header.php'; ?>
 
-    <h2>Composer un menu</h2>
-    <form action="/menus/create" method="post">
-        <label>Votre nom :</label><br>
-        <input type="text" name="auteur" required><br><br>
+    <h2>Créer un nouveau Menu</h2>
 
-        <label>Sélectionnez les plats :</label><br>
+    <form action="/index.php?url=menus/store" method="post">
+        <label>Nom du Menu :</label><br>
+        <input type="text" name="nom" required><br><br>
+
+        <h3>Sélectionnez les plats :</h3>
         <?php foreach ($plats as $plat): ?>
-            <input type="checkbox" name="plats_selectionnes[]" value="<?= $plat['id'] ?>">
-            <?= htmlspecialchars($plat['nom']) ?> (<?= $plat['prix'] ?>€)<br>
+            <div>
+                <input type="checkbox" name="plats_ids[]" value="<?= $plat['id'] ?>">
+                <label><?= htmlspecialchars($plat['nom']) ?> (<?= $plat['prix'] ?> €)</label>
+            </div>
         <?php endforeach; ?>
 
         <br>
